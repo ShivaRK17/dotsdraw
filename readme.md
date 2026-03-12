@@ -1,4 +1,4 @@
-# Image Dots Renderer (Canvas)
+# Dots Draw
 
 A small JavaScript project that converts an uploaded image into a **dot-based rendering** using the HTML5 Canvas API.
 
