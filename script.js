@@ -1,8 +1,9 @@
 const canvas = document.getElementById("canvas");
 const ctx = canvas.getContext("2d")
 const notif = document.getElementById("notif")
+const printBtn = document.getElementById("printBtn");
 
-// let dimension = Math.min(window.innerWidth,window.innerHeight)-20;
+let dimension = Math.max(window.innerWidth,window.innerHeight)-30;
 canvas.width = canvas.height = 0;
 
 function notify(message){
@@ -36,8 +37,14 @@ document.getElementById("inputImg").addEventListener("change",function (e){
             let height = scale*img.height;
             canvas2.height = height;
             canvas2.width = width;  
-            canvas.width = window.innerWidth -30;
-            canvas.height = img.height*(canvas.width/img.width);
+            if(dimension===window.innerWidth-30){
+                canvas.width = window.innerWidth -30;
+                canvas.height = img.height*(canvas.width/img.width);
+            }
+            else{
+                canvas.height = window.innerHeight -30;
+                canvas.width = img.width*(canvas.height/img.height);
+            }
 
             ctx.fillStyle = "#dddddd";
             ctx.fillRect(0,0,canvas.width,canvas.height)
@@ -66,10 +73,45 @@ document.getElementById("inputImg").addEventListener("change",function (e){
                     // ctx.fill();
                 }
             }
+            printBtn.disabled = false;
         }
     }
     reader.readAsDataURL(file);
 })
+
+function printCanvas() {
+    if(canvas.width==0){
+        notify("Upload Image");
+        return;
+    }
+    const dataUrl = canvas.toDataURL("image/png");
+
+    const windowContent = `
+        <html>
+        <head>
+            <title>Print Canvas</title>
+            <style>
+                body{
+                    margin:0;
+                    display:flex;
+                    justify-content:center;
+                    align-items:center;
+                    height:100vh;
+                }
+                img{
+                    max-width:100%;
+                }
+            </style>
+        </head>
+        <body>
+            <img src="${dataUrl}" onload="window.print();window.close()">
+        </body>
+        </html>
+    `;
+
+    const printWindow = window.open("", "", "width=800,height=600");
+    printWindow.document.write(windowContent);
+}
 /*
 0         -- 256  - brightness
 maxRadius -- 0    - radius
